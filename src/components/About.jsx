@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Trees, Leaf, Heart, Eye } from "lucide-react";
+import { Trees, Leaf, Heart } from "lucide-react";
 
 export default function About() {
   const [activeYear, setActiveYear] = useState("2026");
@@ -53,36 +53,33 @@ export default function About() {
 
   return (
     <div className="relative pt-32 pb-24 bg-adv-dark px-6 md:px-12 animate-fade-in" id="about-page">
-      {/* Absolute Ambient Background Lights */}
-      <div className="absolute top-[10%] left-[5%] w-[350px] h-[350px] bg-adv-gold/5 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[10%] w-[450px] h-[450px] bg-adv-gold/3 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute top-[10%] left-[5%] w-[350px] h-[350px] bg-adv-pine blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[20%] right-[10%] w-[450px] h-[450px] bg-adv-sky/60 blur-[140px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
-        {/* About Intro Header block */}
         <div className="max-w-3xl mb-20 text-left">
           <span className="text-xs font-mono uppercase tracking-[0.3em] text-adv-gold mb-3 block">
             OUR STORY & LEGACY
           </span>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-white tracking-wide leading-tight">
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-adv-ink tracking-wide leading-tight">
             Preserving pristine places for generation of seekers.
           </h1>
           <div className="w-24 h-[3px] bg-adv-gold rounded-full mt-6" />
         </div>
 
-        {/* Value Cards Group */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
           {valueCards.map((val, idx) => {
             const IconComponent = val.icon;
             return (
-              <div 
-                key={idx} 
-                className="bg-adv-card/40 border border-white/5 p-8 rounded-2xl relative transition-all duration-500 hover:border-adv-gold/30 hover:-translate-y-1"
+              <div
+                key={idx}
+                className="bg-adv-card border border-adv-border p-8 rounded-2xl shadow-sm relative transition-all duration-500 hover:border-adv-gold/40 hover:-translate-y-1 hover:shadow-md"
               >
                 <div className="w-12 h-12 rounded-xl bg-adv-gold/10 border border-adv-gold/30 flex items-center justify-center mb-6">
                   <IconComponent className="w-6 h-6 text-adv-gold" />
                 </div>
-                <h3 className="text-lg font-bold font-display text-white mb-2">{val.title}</h3>
-                <p className="text-xs md:text-sm text-white/60 leading-relaxed font-sans">{val.desc}</p>
+                <h3 className="text-lg font-bold font-display text-adv-ink mb-2">{val.title}</h3>
+                <p className="text-xs md:text-sm text-adv-ink-muted leading-relaxed font-sans">{val.desc}</p>
                 {idx === 0 && (
                   <span className="absolute bottom-0 left-6 right-6 h-[2px] bg-adv-gold/40 rounded-full" />
                 )}
@@ -91,118 +88,88 @@ export default function About() {
           })}
         </div>
 
-        {/* Interactive Timeline Layout */}
-        <div className="p-8 md:p-12 rounded-3xl bg-adv-card/30 border border-white/5 relative mb-24 overflow-hidden">
-          <div className="absolute top-0 right-0 p-8 text-[120px] font-bold font-display text-white/5 select-none leading-none pointer-events-none">
+        <div className="p-8 md:p-12 rounded-3xl bg-adv-card border border-adv-border shadow-sm relative mb-24 overflow-hidden">
+          <div className="absolute top-0 right-0 p-8 text-[120px] font-bold font-display text-adv-ink/5 select-none leading-none pointer-events-none">
             {activeYear}
           </div>
 
-          <h2 className="text-2xl md:text-4xl font-serif font-bold text-white mb-8 tracking-wide">
+          <h2 className="text-2xl md:text-4xl font-serif font-bold text-adv-ink mb-8 tracking-wide">
             Our Evolutionary Landmarks
           </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Selection Rails */}
-            <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3 lg:border-l border-white/10 pl-0 lg:pl-6 overflow-x-auto pb-4 lg:pb-0">
+            <div className="lg:col-span-3 flex flex-row lg:flex-col gap-3 lg:border-l border-adv-border pl-0 lg:pl-6 overflow-x-auto pb-4 lg:pb-0">
               {milestones.map((item) => {
                 const isActive = activeYear === item.year;
                 return (
                   <button
                     key={item.year}
                     onClick={() => setActiveYear(item.year)}
-                    className={`px-5 py-3 rounded-xl font-display text-left font-bold text-sm tracking-widest uppercase transition-all duration-300 pointer-events-auto cursor-pointer shrink-0 ${
+                    className={`px-5 py-3 rounded-xl font-display text-left font-bold text-sm tracking-widest uppercase transition-all duration-300 cursor-pointer shrink-0 ${
                       isActive
                         ? "text-adv-gold bg-adv-gold/10 border border-adv-gold/30"
-                        : "text-white/40 border border-transparent hover:text-white/70"
+                        : "text-adv-ink-muted border border-transparent hover:text-adv-ink hover:bg-adv-muted"
                     }`}
                   >
-                    🚀 {item.year}
+                    {item.year}
                   </button>
                 );
               })}
             </div>
 
-            {/* Middle and Right: Featured Milepost description and visual preview */}
             <div className="lg:col-span-4 flex flex-col justify-center">
               <span className="text-xs font-mono uppercase tracking-widest text-adv-gold mb-1">
                 Evolving Landmark
               </span>
-              <h3 className="text-xl md:text-2xl font-bold font-display text-white mb-4">
+              <h3 className="text-xl md:text-2xl font-bold font-display text-adv-ink mb-4">
                 {currentMilestone.title}
               </h3>
-              <p className="text-xs md:text-sm text-white/70 leading-relaxed font-sans">
+              <p className="text-xs md:text-sm text-adv-ink-muted leading-relaxed font-sans">
                 {currentMilestone.description}
               </p>
             </div>
 
-            <div className="lg:col-span-5 h-[300px] overflow-hidden rounded-2xl border border-white/10 relative group">
+            <div className="lg:col-span-5 h-[300px] overflow-hidden rounded-2xl border border-adv-border relative group shadow-md">
               <img
                 src={currentMilestone.image}
                 alt={currentMilestone.title}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-adv-ink/40 via-transparent to-transparent" />
             </div>
           </div>
         </div>
 
-        {/* Guides / Stewards section */}
         <div className="text-center">
           <span className="text-xs font-mono uppercase tracking-[0.3em] text-adv-gold mb-2 block">
             COMPASS STEWARDS
           </span>
-          <h2 className="text-3xl md:text-5xl font-bold font-serif text-white tracking-wide mb-12">
+          <h2 className="text-3xl md:text-5xl font-bold font-serif text-adv-ink tracking-wide mb-12">
             Meet Our Wilderness Guides
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="group relative rounded-2xl overflow-hidden border border-white/5 bg-adv-card/30">
-              <div className="aspect-[4/5] overflow-hidden relative">
-                <img 
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600" 
-                  alt="Diana Vance" 
-                  className="w-full h-full object-cover filter brightness-90 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-adv-dark via-transparent to-transparent opacity-90" />
+            {[
+              { name: "Diana Vance", role: "Alpine Pathfinder", quote: "The mountains speak when you cease your noise.", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600" },
+              { name: "Marcus Finch", role: "Flora Analyst & Forest Keeper", quote: "We must respect the moss bed as deeply as the rock summits.", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600" },
+              { name: "Aris Thorne", role: "Canyoneering Pioneer", quote: "Within deep chasms resides the cleanest water and quietest sleep.", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600" },
+            ].map((guide) => (
+              <div key={guide.name} className="group relative rounded-2xl overflow-hidden border border-adv-border bg-adv-card shadow-md">
+                <div className="aspect-[4/5] overflow-hidden relative">
+                  <img
+                    src={guide.img}
+                    alt={guide.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-adv-ink/85 via-adv-ink/20 to-transparent" />
+                </div>
+                <div className="p-6 text-left absolute bottom-0 left-0 w-full">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-adv-amber-light">{guide.role}</span>
+                  <h4 className="text-lg font-bold font-display text-white mt-1">{guide.name}</h4>
+                  <p className="text-xs text-white/75 font-sans mt-2 italic">"{guide.quote}"</p>
+                </div>
               </div>
-              <div className="p-6 text-left absolute bottom-0 left-0 w-full">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-adv-gold">Alpine Pathfinder</span>
-                <h4 className="text-lg font-bold font-display text-white mt-1">Diana Vance</h4>
-                <p className="text-xs text-white/60 font-sans mt-2 italic">“The mountains speak when you cease your noise.”</p>
-              </div>
-            </div>
-
-            <div className="group relative rounded-2xl overflow-hidden border border-white/5 bg-adv-card/30">
-              <div className="aspect-[4/5] overflow-hidden relative">
-                <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600" 
-                  alt="Marcus Finch" 
-                  className="w-full h-full object-cover filter brightness-90 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-adv-dark via-transparent to-transparent opacity-90" />
-              </div>
-              <div className="p-6 text-left absolute bottom-0 left-0 w-full">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-adv-gold">Flora Analyst & Forest Keeper</span>
-                <h4 className="text-lg font-bold font-display text-white mt-1">Marcus Finch</h4>
-                <p className="text-xs text-white/60 font-sans mt-2 italic">“We must respect the moss bed as deeply as the rock summits.”</p>
-              </div>
-            </div>
-
-            <div className="group relative rounded-2xl overflow-hidden border border-white/5 bg-adv-card/30">
-              <div className="aspect-[4/5] overflow-hidden relative">
-                <img 
-                  src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600" 
-                  alt="Aris Thorne" 
-                  className="w-full h-full object-cover filter brightness-90 transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-adv-dark via-transparent to-transparent opacity-90" />
-              </div>
-              <div className="p-6 text-left absolute bottom-0 left-0 w-full">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-adv-gold">Canyoneering Pioneer</span>
-                <h4 className="text-lg font-bold font-display text-white mt-1">Aris Thorne</h4>
-                <p className="text-xs text-white/60 font-sans mt-2 italic">“Within deep chasms resides the cleanest water and quietest sleep.”</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

@@ -7,18 +7,26 @@
   --font-serif: "Playfair Display", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-adv-dark: #0f161e;       /* Deep slate-blue dark background from image */
-  --color-adv-card: #151e29;       /* Dark card background */
-  --color-adv-gold: #c4b475;       /* Dynamic warm golden sand color matching image buttons/accents */
-  --color-adv-gold-light: #dfd199; /* Light highlights on gold */
-  --color-adv-pine: #1b2721;       /* Deep pine green secondary themes */
+  /* Light outdoor palette */
+  --color-adv-dark: #f7f4ef;
+  --color-adv-bg: #f7f4ef;
+  --color-adv-muted: #ede8df;
+  --color-adv-card: #ffffff;
+  --color-adv-border: #e5e0d8;
+  --color-adv-ink: #1c2e28;
+  --color-adv-ink-muted: #5a6d65;
+  --color-adv-gold: #2d6a4f;
+  --color-adv-gold-light: #40916c;
+  --color-adv-amber: #c8862a;
+  --color-adv-amber-light: #e5a84b;
+  --color-adv-pine: #dce8dc;
+  --color-adv-sky: #e8f2f8;
 }
 
-/* Base resets & scrollbar values for visual perfection */
 body {
   font-family: var(--font-sans);
   background-color: var(--color-adv-dark);
-  color: #f3f4f6;
+  color: var(--color-adv-ink);
   overflow-x: hidden;
 }
 
@@ -26,13 +34,12 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f161e;
+  background: #ede8df;
 }
 ::-webkit-scrollbar-thumb {
-  background: #232d3a;
+  background: #b8c9be;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c4b475;
+  background: #2d6a4f;
 }
-

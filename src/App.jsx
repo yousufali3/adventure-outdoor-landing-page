@@ -65,7 +65,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-adv-dark text-[#f3f4f6]" id="app-root-container">
+    <div className="min-h-screen bg-adv-dark text-adv-ink" id="app-root-container">
       {/* Header/NavBar with active state control */}
       <Header activeTab={activeTab} setActiveTab={handleTabChange} />
 
@@ -94,20 +94,20 @@ export default function App() {
       </main>
 
       {/* Premium Footer matching the layout boundaries */}
-      <footer className="border-t border-white/5 bg-[#0a0f15]/80 py-12 px-6 md:px-12 relative z-20">
+      <footer className="border-t border-adv-ink/10 bg-adv-muted py-12 px-6 md:px-12 relative z-20">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo & Copyright */}
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-adv-gold/10 border border-adv-gold/30 flex items-center justify-center">
               <Compass className="w-4 h-4 text-adv-gold animate-spin-slow" />
             </div>
-            <span className="text-sm font-sans text-white/50">
+            <span className="text-sm font-sans text-adv-ink-muted">
               © 2026 Adventure Inc. All rights reserved.
             </span>
           </div>
 
           {/* Tag links - update tab state and smoothly scroll to the section */}
-          <div className="flex flex-wrap justify-center gap-6 text-xs text-white/40 font-medium">
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-adv-ink-muted font-medium">
             <button onClick={() => handleTabChange("Adventure")} className="hover:text-adv-gold transition-colors cursor-pointer">Home</button>
             <button onClick={() => handleTabChange("About")} className="hover:text-adv-gold transition-colors cursor-pointer">About Us</button>
             <button onClick={() => handleTabChange("Blogs")} className="hover:text-adv-gold transition-colors cursor-pointer">Trail Blogs</button>
@@ -116,13 +116,13 @@ export default function App() {
 
           {/* Social links */}
           <div className="flex items-center gap-4">
-            <button className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-adv-gold hover:text-adv-gold transition-colors cursor-pointer" aria-label="Twitter">
+            <button className="w-8 h-8 rounded-full border border-adv-ink/15 bg-adv-card text-adv-ink-muted flex items-center justify-center hover:border-adv-gold hover:text-adv-gold transition-colors cursor-pointer shadow-sm" aria-label="Twitter">
               <Twitter className="w-4 h-4" />
             </button>
-            <button className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-adv-gold hover:text-adv-gold transition-colors cursor-pointer" aria-label="Instagram">
+            <button className="w-8 h-8 rounded-full border border-adv-ink/15 bg-adv-card text-adv-ink-muted flex items-center justify-center hover:border-adv-gold hover:text-adv-gold transition-colors cursor-pointer shadow-sm" aria-label="Instagram">
               <Instagram className="w-4 h-4" />
             </button>
-            <button className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-adv-gold hover:text-adv-gold transition-colors cursor-pointer" aria-label="GitHub">
+            <button className="w-8 h-8 rounded-full border border-adv-ink/15 bg-adv-card text-adv-ink-muted flex items-center justify-center hover:border-adv-gold hover:text-adv-gold transition-colors cursor-pointer shadow-sm" aria-label="GitHub">
               <Github className="w-4 h-4" />
             </button>
           </div>

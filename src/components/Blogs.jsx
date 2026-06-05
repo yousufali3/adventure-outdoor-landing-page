@@ -105,10 +105,10 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
     : posts.filter(p => p.category === activeCategory);
 
   return (
-    <div className="relative pt-32 pb-24 bg-adv-dark px-6 md:px-12 animate-fade-in" id="blogs-page">
+    <div className="relative pt-32 pb-24 bg-adv-muted px-6 md:px-12 animate-fade-in" id="blogs-page">
       {/* Background Soft Glows */}
-      <div className="absolute top-[20%] right-[5%] w-[400px] h-[400px] bg-adv-gold/3 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-[10%] left-[5%] w-[350px] h-[350px] bg-adv-gold/4 blur-[100px] rounded-full pointer-events-none" />
+      <div className="absolute top-[20%] right-[5%] w-[400px] h-[400px] bg-adv-sky/50 blur-[120px] rounded-full pointer-events-none" />
+      <div className="absolute bottom-[10%] left-[5%] w-[350px] h-[350px] bg-adv-pine/50 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
         {/* Intro Block */}
@@ -116,17 +116,17 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
           <span className="text-xs font-mono uppercase tracking-[0.3em] text-adv-gold mb-3 block">
             THE ADV CHRONICLES
           </span>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-white tracking-wide">
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-adv-ink tracking-wide">
             Travel Journals & Field Logbooks
           </h1>
-          <p className="text-sm text-white/50 mt-4 leading-relaxed font-sans">
+          <p className="text-sm text-adv-ink-muted mt-4 leading-relaxed font-sans">
             Real diary drafts, scientific logs, and packing guidelines written in the field by our active trail stewards.
           </p>
           <div className="w-24 h-[3px] bg-adv-gold rounded-full mt-6" />
         </div>
 
         {/* Categories Navbar Slider Layout */}
-        <div className="flex gap-2 border-b border-white/5 pb-4 mb-12 overflow-x-auto">
+        <div className="flex gap-2 border-b border-adv-border pb-4 mb-12 overflow-x-auto">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -135,8 +135,8 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
                 onClick={() => setActiveCategory(cat)}
                 className={`px-5 py-2 rounded-full text-xs font-medium tracking-wider uppercase transition-all duration-300 shrink-0 pointer-events-auto cursor-pointer ${
                   isActive
-                    ? "bg-adv-gold text-adv-dark font-bold shadow-[0_2px_12px_rgba(196,180,117,0.3)]"
-                    : "text-white/60 hover:text-white bg-white/5 border border-white/5"
+                    ? "bg-adv-gold text-white font-bold shadow-md"
+                    : "text-adv-ink-muted hover:text-adv-ink bg-adv-muted border border-adv-border"
                 }`}
               >
                 {cat}
@@ -151,12 +151,12 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
             <div
               key={post.id}
               onClick={() => setSelectedPost(post)}
-              className="group bg-adv-card/30 border border-white/5 rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:border-adv-gold/40 hover:-translate-y-1.5 flex flex-col justify-between"
+              className="group bg-adv-card border border-adv-border rounded-2xl overflow-hidden cursor-pointer transition-all duration-500 hover:border-adv-gold/40 hover:-translate-y-1.5 hover:shadow-lg flex flex-col justify-between shadow-sm"
             >
               {/* Card visual wrapper */}
               <div className="relative aspect-[16/10] overflow-hidden">
                 {/* Category Pin */}
-                <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono uppercase tracking-widest text-adv-gold">
+                <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-adv-border text-[9px] font-mono uppercase tracking-widest text-adv-gold shadow-sm">
                   {post.category}
                 </div>
                 
@@ -174,7 +174,7 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
               <div className="p-6 md:p-8 flex-1 flex flex-col justify-between">
                 <div>
                   {/* Author, Date Meta */}
-                  <div className="flex items-center gap-4 text-[11px] text-white/50 font-mono mb-3">
+                  <div className="flex items-center gap-4 text-[11px] text-adv-ink-muted font-mono mb-3">
                     <span className="flex items-center gap-1">
                       <User className="w-3 h-3 text-adv-gold" /> {post.author}
                     </span>
@@ -184,17 +184,17 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
                     </span>
                   </div>
 
-                  <h3 className="text-xl md:text-2xl font-bold font-display text-white group-hover:text-adv-gold transition-colors duration-300">
+                  <h3 className="text-xl md:text-2xl font-bold font-display text-adv-ink group-hover:text-adv-gold transition-colors duration-300">
                     {post.title}
                   </h3>
                   <p className="text-xs font-mono text-adv-gold/80 mt-1 uppercase tracking-wider">{post.sub}</p>
                   
-                  <p className="text-xs md:text-sm text-white/60 mt-4 leading-relaxed font-sans line-clamp-3">
+                  <p className="text-xs md:text-sm text-adv-ink-muted mt-4 leading-relaxed font-sans line-clamp-3">
                     {post.excerpt}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-mono mt-6 pt-4 border-t border-white/5 text-white/40">
+                <div className="flex items-center justify-between text-xs font-mono mt-6 pt-4 border-t border-adv-border text-adv-ink-muted/70">
                   <span className="flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" /> {post.readTime}
                   </span>
@@ -209,9 +209,9 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
 
         {/* Empty state when post filter has no reports */}
         {filteredPosts.length === 0 && (
-          <div className="text-center py-20 bg-adv-card/10 rounded-2xl border border-white/5">
-            <Compass className="w-12 h-12 text-white/25 mx-auto animate-spin-slow mb-4" />
-            <p className="text-sm font-sans text-white/50">
+          <div className="text-center py-20 bg-adv-muted rounded-2xl border border-adv-border">
+            <Compass className="w-12 h-12 text-adv-ink-muted/40 mx-auto animate-spin-slow mb-4" />
+            <p className="text-sm font-sans text-adv-ink-muted">
               No fieldlogs currently checked in this category. We are drafting them.
             </p>
           </div>
@@ -222,11 +222,11 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
       {selectedPost && (
         <div 
           onClick={() => setSelectedPost(null)}
-          className="fixed inset-0 z-[100] bg-adv-dark/95 backdrop-blur-xl animate-fade-in overflow-y-auto p-4 md:p-8 flex justify-center items-start cursor-pointer"
+          className="fixed inset-0 z-[100] bg-adv-ink/40 backdrop-blur-xl animate-fade-in overflow-y-auto p-4 md:p-8 flex justify-center items-start cursor-pointer"
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl bg-[#121c27] border border-adv-gold/30 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(196,180,117,0.25)] my-4 md:my-8 cursor-default"
+            className="relative w-full max-w-3xl bg-adv-card border border-adv-border rounded-3xl overflow-hidden shadow-2xl my-4 md:my-8 cursor-default"
           >
             
             {/* Header image cover with close switch button */}
@@ -236,17 +236,17 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
                 alt={selectedPost.title}
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121c27] via-transparent to-black/40" />
+              <div className="absolute inset-0 bg-gradient-to-t from-adv-card via-transparent to-black/20" />
 
               {/* Float category */}
-              <span className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-adv-gold text-adv-dark font-mono text-[10px] font-extrabold uppercase tracking-widest">
+              <span className="absolute top-6 left-6 px-4 py-1.5 rounded-full bg-adv-gold text-white font-mono text-[10px] font-extrabold uppercase tracking-widest">
                 {selectedPost.category}
               </span>
 
               {/* Floating Close Button */}
               <button
                 onClick={() => setSelectedPost(null)}
-                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center border border-white/10 hover:border-white/30 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer z-20"
+                className="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-adv-ink flex items-center justify-center border border-adv-border shadow-md transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer z-20"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -256,7 +256,7 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
             {/* Read block content */}
             <div className="p-6 md:p-10">
               {/* Meta information row */}
-              <div className="flex flex-wrap items-center gap-6 text-[11px] text-white/50 font-mono mb-4 border-b border-white/5 pb-4">
+              <div className="flex flex-wrap items-center gap-6 text-[11px] text-adv-ink-muted font-mono mb-4 border-b border-adv-border pb-4">
                 <span className="flex items-center gap-1.5"><User className="w-3.5 h-3.5 text-adv-gold" /> Written by {selectedPost.author}</span>
                 <span>•</span>
                 <span className="flex items-center gap-1.5"><Calendar className="w-3.5 h-3.5" /> {selectedPost.date}</span>
@@ -265,24 +265,24 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
               </div>
 
               {/* Title headings */}
-              <h1 className="text-2xl md:text-4xl font-serif font-bold text-white tracking-wide leading-tight mb-2">
+              <h1 className="text-2xl md:text-4xl font-serif font-bold text-adv-ink tracking-wide leading-tight mb-2">
                 {selectedPost.title}
               </h1>
               <span className="text-xs font-mono text-adv-gold uppercase tracking-widest block mb-6">
-                🌍 EXPEDITION DIFFICULTY: <b className="text-white bg-adv-gold/20 px-2 py-0.5 rounded ml-1">{selectedPost.difficulty}</b>
+                🌍 EXPEDITION DIFFICULTY: <b className="text-adv-gold bg-adv-gold/10 px-2 py-0.5 rounded ml-1">{selectedPost.difficulty}</b>
               </span>
 
               {/* Prose markdown-like paragraph text */}
-              <div className="prose text-white/80 text-sm md:text-base leading-relaxed font-sans space-y-6 max-h-[350px] overflow-y-auto pr-2 scrollbar-none">
+              <div className="prose text-adv-ink/80 text-sm md:text-base leading-relaxed font-sans space-y-6 max-h-[350px] overflow-y-auto pr-2 scrollbar-none">
                 {selectedPost.content.split("\n\n").map((para, i) => {
                   // check if it is lines or normal paragraph
                   if (para.startsWith("**") || para.startsWith("*")) {
                     return (
-                      <div key={i} className="bg-black/20 p-5 rounded-xl border border-white/5 my-4">
+                      <div key={i} className="bg-adv-muted p-5 rounded-xl border border-adv-border my-4">
                         {para.split("\n").map((line, li) => {
                           const cleanLine = line.replace(/\*/g, "").trim();
                           return (
-                            <p key={li} className="flex items-start gap-2 text-xs md:text-sm font-sans text-white/70 py-0.5">
+                            <p key={li} className="flex items-start gap-2 text-xs md:text-sm font-sans text-adv-ink-muted py-0.5">
                               <CheckCircle className="w-4 h-4 text-adv-gold shrink-0 mt-0.5" />
                               {cleanLine}
                             </p>
@@ -296,13 +296,13 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
               </div>
 
               {/* Recommended Gear Pack row */}
-              <div className="mt-8 pt-6 border-t border-white/5">
-                <span className="text-[10px] font-mono text-white/40 uppercase tracking-widest block mb-3">RECOMMENDED FIELD PACK</span>
+              <div className="mt-8 pt-6 border-t border-adv-border">
+                <span className="text-[10px] font-mono text-adv-ink-muted/70 uppercase tracking-widest block mb-3">RECOMMENDED FIELD PACK</span>
                 <div className="flex flex-wrap gap-2">
                   {selectedPost.gears.map((g, idx) => (
                     <span 
                       key={idx} 
-                      className="px-3 py-1 rounded bg-[#172433] border border-white/5 text-xs text-white/80 font-mono flex items-center gap-1.5"
+                      className="px-3 py-1 rounded bg-adv-muted border border-adv-border text-xs text-adv-ink font-mono flex items-center gap-1.5"
                     >
                       <Tag className="w-3 h-3 text-adv-gold" /> {g}
                     </span>
@@ -311,10 +311,10 @@ When we preserve the soil, we allow the wildlife routes to remain active and uni
               </div>
 
               {/* Close Button at bottom of modal */}
-              <div className="mt-8 pt-6 border-t border-white/5 flex justify-end">
+              <div className="mt-8 pt-6 border-t border-adv-border flex justify-end">
                 <button
                   onClick={() => setSelectedPost(null)}
-                  className="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 text-white font-mono text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2"
+                  className="px-6 py-2.5 rounded-full bg-adv-muted hover:bg-adv-pine border border-adv-border text-adv-ink font-mono text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2"
                 >
                   <X className="w-4 h-4" /> Close Journal Log
                 </button>
