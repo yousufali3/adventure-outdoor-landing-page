@@ -1,0 +1,6 @@
+{
+  "name": "Adventure Outdoor Landing Page",
+  "description": "A highly-polished adventure and outdoor exploration landing page with high-quality landscape imagery, interactive cards, and responsive custom layouts built with React and Tailwind CSS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
