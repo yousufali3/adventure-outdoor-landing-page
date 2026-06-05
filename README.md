@@ -76,21 +76,6 @@ adventure-outdoor-landing-page/
 `-- package.json
 ```
 
-## Environment variables
-
-Copy `.env.example` to `.env` if you extend the app with server-side or AI features:
-
-```bash
-cp .env.example .env
-```
-
-| Variable         | Description                            |
-| ---------------- | -------------------------------------- |
-| `GEMINI_API_KEY` | Optional - for Gemini API integrations |
-| `APP_URL`        | Optional - public URL when deployed    |
-
-These are not required to run the landing page locally.
-
 ## Scripts
 
 | Command           | Description                  |
